@@ -1,6 +1,6 @@
 {
-  "Source": "TextMateSharp.Grammars 2.0.4.0",
-  "GeneratedAtUtc": "2026-08-16T08:43:34.311906Z",
+  "Source": "TextMateSharp.Grammars 3.0.1.0",
+  "GeneratedAtUtc": "2026-12-11T05:21:37.176164Z",
   "Languages": [
     {
       "Id": "asciidoc",
