@@ -65,13 +65,7 @@ public class SwitchContainer : TemplatedControl
     public object? Value
     {
         get;
-        set
-        {
-            if (SetAndRaise(ValueProperty, ref field, value))
-            {
-                EvaluateCases();
-            }
-        }
+        set => SetAndRaise(ValueProperty, ref field, value);
     }
 
     public Type? TargetType
@@ -87,23 +81,15 @@ public class SwitchContainer : TemplatedControl
         EvaluateCases();
     }
 
-    private void EvaluateCases()
+    protected override void OnAttachedToLogicalTree(LogicalTreeAttachmentEventArgs e)
     {
-        if (CurrentCase?.Value != null && CurrentCase.Value.Equals(Value))
-        // If the current case we're on already matches our current value,
-        // then we don't have any work to do.
-        {
-            return;
-        }
+        base.OnAttachedToLogicalTree(e);
 
-        var result = Cases.EvaluateCases(Value, TargetType);
+        EvaluateCases();
 
-        // Only bother changing things around if we actually have a new case. (this should handle prior null case as well)
-        if (result != CurrentCase)
+        if (Content is ILogical child && !LogicalChildren.Contains(child))
         {
-            // If we don't have any cases or default, setting these to null is what we want to be blank again.
-            Content = result?.Content;
-            CurrentCase = result;
+            LogicalChildren.Add(child);
         }
     }
 
@@ -111,17 +97,45 @@ public class SwitchContainer : TemplatedControl
     {
         base.OnPropertyChanged(change);
 
-        if (change.Property == ContentProperty)
+        if (change.Property == ValueProperty || change.Property == TargetTypeProperty)
+        {
+            EvaluateCases();
+        }
+        else if (change.Property == ContentProperty)
         {
             if (change.OldValue is ILogical oldChild)
             {
                 LogicalChildren.Remove(oldChild);
             }
 
-            if (change.NewValue is ILogical newChild)
+            // Defer LogicalChildren.Add until attached when outside a ControlTemplate: inside a
+            // DataTemplate, ContentPresenter sets InheritanceParent before LogicalParent, so
+            // adding eagerly triggers AttachedToLogicalTree while $parent ancestors are broken.
+            // Inside a ControlTemplate (TemplatedParent != null), ApplyTemplatedParent relies on
+            // LogicalChildren to propagate TemplatedParent to the active case.
+            if (
+                change.NewValue is ILogical newChild
+                && (((ILogical)this).IsAttachedToLogicalTree || TemplatedParent != null)
+            )
             {
                 LogicalChildren.Add(newChild);
             }
+        }
+    }
+
+    private void EvaluateCases()
+    {
+        if (CurrentCase?.Value != null && CurrentCase.Value.Equals(Value))
+        {
+            return;
+        }
+
+        var result = Cases.EvaluateCases(Value, TargetType);
+
+        if (result != CurrentCase)
+        {
+            Content = result?.Content;
+            CurrentCase = result;
         }
     }
 }
