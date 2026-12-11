@@ -10,7 +10,7 @@
         <Setter Property="HorizontalAlignment" Value="Center" />
         <Setter Property="MinHeight" Value="128" />
         <Setter Property="MinWidth" Value="256" />
-        <Setter Property="Background" Value="{StaticResource FlyoutBackgroundBrush}" />
+        <Setter Property="Background" Value="{StaticResource OverlayBackdropBackgroundBrush}" />
         <Setter Property="CornerRadius" Value="{StaticResource LargeCornerRadius}" />
         <Setter Property="BorderBrush" Value="{StaticResource ControlBorderBrush}" />
         <Setter Property="BorderThickness" Value="1" />
@@ -21,66 +21,77 @@
         <Setter Property="Template">
             <ControlTemplate>
                 <Border
-                    Background="{TemplateBinding Background}"
-                    BackgroundSizing="{TemplateBinding BackgroundSizing}"
+                    Background="{StaticResource TransparentBrush}"
                     BorderBrush="{TemplateBinding BorderBrush}"
                     BorderThickness="{TemplateBinding BorderThickness}"
+                    ClipToBounds="True"
                     CornerRadius="{TemplateBinding CornerRadius}">
-                    <Grid RowDefinitions="Auto,Auto,*,Auto">
-                        <ContentPresenter
-                            Name="PART_HeaderPresenter"
-                            Grid.Row="0"
-                            Content="{TemplateBinding Header}"
-                            ContentTemplate="{TemplateBinding HeaderTemplate}" />
-                        <StackPanel
-                            Grid.Row="1"
-                            Margin="18,18,18,0"
-                            Spacing="4">
-                            <TextBlock
-                                IsVisible="{Binding Title, RelativeSource={RelativeSource Mode=TemplatedParent}, Converter={x:Static StringConverters.IsNotNullOrEmpty}}"
-                                FontSize="{StaticResource LargeFontSize}"
-                                FontWeight="{StaticResource ControlStrongFontWeight}"
-                                Text="{TemplateBinding Title}" />
-                            <TextBlock
-                                MaxWidth="{Binding #PART_ContentPresenter.Bounds.Width}"
-                                IsVisible="{Binding Message, RelativeSource={RelativeSource Mode=TemplatedParent}, Converter={x:Static StringConverters.IsNotNullOrEmpty}}"
-                                FontSize="{StaticResource SmallFontSize}"
-                                Foreground="{StaticResource ControlSecondaryForegroundBrush}"
-                                Text="{TemplateBinding Message}"
-                                TextWrapping="WrapWithOverflow" />
-                        </StackPanel>
-                        <ScrollViewer
-                            Grid.Row="2"
-                            AllowAutoHide="{TemplateBinding ScrollViewer.AllowAutoHide}"
-                            BringIntoViewOnFocusChange="{TemplateBinding ScrollViewer.BringIntoViewOnFocusChange}"
-                            HorizontalScrollBarVisibility="{TemplateBinding ScrollViewer.HorizontalScrollBarVisibility}"
-                            VerticalScrollBarVisibility="{TemplateBinding ScrollViewer.VerticalScrollBarVisibility}">
+                    <Panel>
+                        <Border
+                            Name="Backdrop"
+                            IsHitTestVisible="False"
+                            Background="{TemplateBinding Background}"
+                            BackdropEffectCache="Retained">
+                            <Border.BackdropEffect>
+                                <BlurEffect Radius="{StaticResource OverlayBackdropBlurRadius}" />
+                            </Border.BackdropEffect>
+                        </Border>
+                        <Grid RowDefinitions="Auto,Auto,*,Auto">
                             <ContentPresenter
-                                Name="PART_ContentPresenter"
+                                Name="PART_HeaderPresenter"
+                                Grid.Row="0"
+                                Content="{TemplateBinding Header}"
+                                ContentTemplate="{TemplateBinding HeaderTemplate}" />
+                            <StackPanel
+                                Grid.Row="1"
                                 Margin="18,18,18,0"
-                                Content="{TemplateBinding Content}"
-                                ContentTemplate="{TemplateBinding ContentTemplate}"
-                                Foreground="{TemplateBinding Foreground}" />
-                        </ScrollViewer>
-                        <local:ModalActionPanel
-                            Grid.Row="3"
-                            Margin="18"
-                            Layout="Stretch"
-                            Spacing="8">
-                            <Button
-                                Classes="Primary"
-                                IsVisible="{TemplateBinding IsPrimaryButtonVisible}"
-                                Command="{Binding PrimaryCommand, RelativeSource={RelativeSource Mode=TemplatedParent}}"
-                                IsDefault="True">
-                                <TextBlock Text="{TemplateBinding PrimaryText}" />
-                            </Button>
-                            <Button
-                                Command="{Binding SecondaryCommand, RelativeSource={RelativeSource Mode=TemplatedParent}}"
-                                IsCancel="True">
-                                <TextBlock Text="{TemplateBinding SecondaryText}" />
-                            </Button>
-                        </local:ModalActionPanel>
-                    </Grid>
+                                Spacing="4">
+                                <TextBlock
+                                    IsVisible="{Binding Title, RelativeSource={RelativeSource Mode=TemplatedParent}, Converter={x:Static StringConverters.IsNotNullOrEmpty}}"
+                                    FontSize="{StaticResource LargeFontSize}"
+                                    FontWeight="{StaticResource ControlStrongFontWeight}"
+                                    Text="{TemplateBinding Title}" />
+                                <TextBlock
+                                    MaxWidth="{Binding #PART_ContentPresenter.Bounds.Width}"
+                                    IsVisible="{Binding Message, RelativeSource={RelativeSource Mode=TemplatedParent}, Converter={x:Static StringConverters.IsNotNullOrEmpty}}"
+                                    FontSize="{StaticResource SmallFontSize}"
+                                    Foreground="{StaticResource ControlSecondaryForegroundBrush}"
+                                    Text="{TemplateBinding Message}"
+                                    TextWrapping="WrapWithOverflow" />
+                            </StackPanel>
+                            <ScrollViewer
+                                Grid.Row="2"
+                                AllowAutoHide="{TemplateBinding ScrollViewer.AllowAutoHide}"
+                                BringIntoViewOnFocusChange="{TemplateBinding ScrollViewer.BringIntoViewOnFocusChange}"
+                                HorizontalScrollBarVisibility="{TemplateBinding ScrollViewer.HorizontalScrollBarVisibility}"
+                                VerticalScrollBarVisibility="{TemplateBinding ScrollViewer.VerticalScrollBarVisibility}">
+                                <ContentPresenter
+                                    Name="PART_ContentPresenter"
+                                    Margin="18,18,18,0"
+                                    Content="{TemplateBinding Content}"
+                                    ContentTemplate="{TemplateBinding ContentTemplate}"
+                                    Foreground="{TemplateBinding Foreground}" />
+                            </ScrollViewer>
+                            <local:ModalActionPanel
+                                Grid.Row="3"
+                                Margin="18"
+                                Layout="Stretch"
+                                Spacing="8">
+                                <Button
+                                    Classes="Primary"
+                                    IsVisible="{TemplateBinding IsPrimaryButtonVisible}"
+                                    Command="{Binding PrimaryCommand, RelativeSource={RelativeSource Mode=TemplatedParent}}"
+                                    IsDefault="True">
+                                    <TextBlock Text="{TemplateBinding PrimaryText}" />
+                                </Button>
+                                <Button
+                                    Command="{Binding SecondaryCommand, RelativeSource={RelativeSource Mode=TemplatedParent}}"
+                                    IsCancel="True">
+                                    <TextBlock Text="{TemplateBinding SecondaryText}" />
+                                </Button>
+                            </local:ModalActionPanel>
+                        </Grid>
+                    </Panel>
                 </Border>
             </ControlTemplate>
         </Setter>

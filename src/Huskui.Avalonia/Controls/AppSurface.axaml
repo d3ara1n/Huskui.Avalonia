@@ -13,9 +13,6 @@
                         <VisualLayerManager Name="ContentLayer">
                             <VisualLayerManager.Transitions>
                                 <Transitions>
-                                    <EffectTransition
-                                        Property="Effect"
-                                        Duration="{StaticResource ControlFasterAnimationDuration}" />
                                     <TransformOperationsTransition
                                         Easing="CubicEaseOut"
                                         Property="RenderTransform"
@@ -84,9 +81,6 @@
         </Setter>
 
         <Style Selector="^:obstructed /template/ VisualLayerManager#ContentLayer">
-            <Setter Property="Effect">
-                <BlurEffect />
-            </Setter>
             <Setter Property="RenderTransform" Value="scale(0.98)" />
         </Style>
     </ControlTheme>

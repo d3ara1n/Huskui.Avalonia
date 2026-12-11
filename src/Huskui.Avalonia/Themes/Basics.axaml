@@ -21,4 +21,8 @@
     <sys:Double x:Key="Overlay3Opacity">0.7</sys:Double>
     <sys:Double x:Key="OverlayFullOpacity">1.0</sys:Double>
 
+    <!--  Backdrop  -->
+    <sys:Double x:Key="OverlayBackdropBlurRadius">54</sys:Double>
+    <sys:Double x:Key="OverlaySmokeBlurRadius">8</sys:Double>
+
 </ResourceDictionary>

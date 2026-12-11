@@ -7,7 +7,7 @@
     <ControlTheme
         x:Key="{x:Type local:Drawer}"
         TargetType="local:Drawer">
-        <Setter Property="Background" Value="{StaticResource ControlBackgroundBrush}" />
+        <Setter Property="Background" Value="{StaticResource ControlBackdropBackgroundBrush}" />
         <Setter Property="BorderBrush" Value="{StaticResource ControlBorderBrush}" />
         <Setter Property="BorderThickness" Value="1" />
         <Setter Property="CornerRadius" Value="{StaticResource MediumCornerRadius}" />
@@ -17,124 +17,156 @@
             <ControlTemplate>
                 <Border
                     Name="Chrome"
-                    BoxShadow="0 0 4 0 #3F000000">
-                    <Grid
-                        Margin="2"
-                        RowDefinitions="Auto,*">
-                        <!--  Header  -->
+                    Background="{StaticResource TransparentBrush}"
+                    BoxShadow="0 0 4 0 #3F000000"
+                    ClipToBounds="True"
+                    CornerRadius="{TemplateBinding CornerRadius,
+                                                   Converter={x:Static local:CornerRadiusConverters.Top}}">
+                    <Panel>
                         <Border
-                            Name="Header"
-                            Grid.Row="0"
-                            Height="{TemplateBinding HeaderHeight}"
-                            Background="{TemplateBinding Background}"
-                            BorderBrush="{TemplateBinding BorderBrush}"
-                            BorderThickness="{TemplateBinding BorderThickness,
-                                                              Converter={x:Static local:ThicknessConverters.WithoutBottom}}"
-                            CornerRadius="{TemplateBinding CornerRadius,
-                                                           Converter={x:Static local:CornerRadiusConverters.Top}}"
-                            Focusable="True">
-                            <Grid
-                                Margin="12,0"
-                                ColumnDefinitions="Auto,*,Auto,Auto">
-
-                                <!--  Drag Handle Icon  -->
-                                <Border
-                                    Name="{x:Static local:Drawer.PART_Handle}"
-                                    Grid.Column="0"
-                                    Padding="6,4"
-                                    VerticalAlignment="Center"
-                                    Background="Transparent"
-                                    Cursor="SizeAll">
-                                    <fi:SymbolIcon
-                                        FontSize="{StaticResource MediumFontSize}"
-                                        Symbol="ReOrderDotsVertical" />
-                                </Border>
-
-                                <!--  Title  -->
-                                <TextBlock
-                                    Grid.Column="1"
+                            Name="Backdrop"
+                            IsHitTestVisible="False"
+                            BackdropEffectCache="Retained">
+                            <Border.BackdropEffect>
+                                <BlurEffect Radius="{StaticResource OverlayBackdropBlurRadius}" />
+                            </Border.BackdropEffect>
+                        </Border>
+                        <Grid RowDefinitions="Auto,*">
+                            <!--  Header  -->
+                            <Border
+                                Name="Header"
+                                Grid.Row="0"
+                                Height="{TemplateBinding HeaderHeight}"
+                                Background="{TemplateBinding Background}"
+                                BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="{TemplateBinding BorderThickness,
+                                                                  Converter={x:Static local:ThicknessConverters.WithoutBottom}}"
+                                CornerRadius="{TemplateBinding CornerRadius,
+                                                               Converter={x:Static local:CornerRadiusConverters.Top}}"
+                                Focusable="True">
+                                <Border.Transitions>
+                                    <Transitions>
+                                        <local:BrushTransition
+                                            Easing="CubicEaseOut"
+                                            Property="Background"
+                                            Duration="{StaticResource ControlFasterAnimationDuration}" />
+                                        <local:BrushTransition
+                                            Easing="CubicEaseOut"
+                                            Property="BorderBrush"
+                                            Duration="{StaticResource ControlFasterAnimationDuration}" />
+                                    </Transitions>
+                                </Border.Transitions>
+                                <Grid
                                     Margin="12,0"
-                                    VerticalAlignment="Center"
-                                    IsHitTestVisible="False"
-                                    FontWeight="{StaticResource ControlStrongFontWeight}"
-                                    Text="{TemplateBinding Title}" />
+                                    ColumnDefinitions="Auto,*,Auto,Auto">
 
-                                <!--  Toggle Button  -->
-                                <ToggleButton
-                                    Grid.Column="2"
-                                    Padding="12,0"
-                                    IsVisible="{TemplateBinding IsToggleButtonVisible}"
-                                    IsChecked="{TemplateBinding IsExpanded,
-                                                                Mode=TwoWay}"
-                                    Theme="{StaticResource GhostButtonTheme}">
-                                    <fi:SymbolIcon
-                                        Name="ToggleIcon"
-                                        FontSize="{StaticResource SmallFontSize}"
-                                        Symbol="ChevronDown" />
-                                </ToggleButton>
+                                    <!--  Drag Handle Icon  -->
+                                    <Border
+                                        Name="{x:Static local:Drawer.PART_Handle}"
+                                        Grid.Column="0"
+                                        Padding="6,4"
+                                        VerticalAlignment="Center"
+                                        Background="Transparent"
+                                        Cursor="SizeAll">
+                                        <fi:SymbolIcon
+                                            FontSize="{StaticResource MediumFontSize}"
+                                            Symbol="ReOrderDotsVertical" />
+                                    </Border>
 
-                                <!--  Close Button  -->
-                                <Button
-                                    Name="{x:Static local:Drawer.PART_CloseButton}"
-                                    Grid.Column="3"
-                                    Padding="12,0"
-                                    IsVisible="{TemplateBinding IsDismissable}"
-                                    Command="{Binding DismissCommand, RelativeSource={RelativeSource Mode=TemplatedParent}}"
-                                    Theme="{StaticResource GhostButtonTheme}">
-                                    <fi:SymbolIcon
-                                        FontSize="{StaticResource SmallFontSize}"
-                                        Symbol="Dismiss" />
-                                </Button>
-                            </Grid>
-                        </Border>
+                                    <!--  Title  -->
+                                    <TextBlock
+                                        Grid.Column="1"
+                                        Margin="12,0"
+                                        VerticalAlignment="Center"
+                                        IsHitTestVisible="False"
+                                        FontWeight="{StaticResource ControlStrongFontWeight}"
+                                        Text="{TemplateBinding Title}" />
 
-                        <!--  Content  -->
-                        <Border
-                            Name="Content"
-                            Grid.Row="1"
-                            Background="{StaticResource FlyoutBackgroundBrush}"
-                            BorderBrush="{TemplateBinding BorderBrush}"
-                            BorderThickness="{TemplateBinding BorderThickness,
-                                                              Converter={x:Static local:ThicknessConverters.Horizontal}}"
-                            Focusable="True">
-                            <ContentPresenter
-                                Margin="{TemplateBinding Padding}"
-                                IsVisible="{TemplateBinding IsExpanded,
-                                                            Mode=OneWay}"
-                                Content="{TemplateBinding Content}"
-                                ContentTemplate="{TemplateBinding ContentTemplate}" />
-                        </Border>
+                                    <!--  Toggle Button  -->
+                                    <ToggleButton
+                                        Grid.Column="2"
+                                        Padding="12,0"
+                                        IsVisible="{TemplateBinding IsToggleButtonVisible}"
+                                        IsChecked="{TemplateBinding IsExpanded,
+                                                                    Mode=TwoWay}"
+                                        Theme="{StaticResource GhostButtonTheme}">
+                                        <fi:SymbolIcon
+                                            Name="ToggleIcon"
+                                            FontSize="{StaticResource SmallFontSize}"
+                                            Symbol="ChevronDown" />
+                                    </ToggleButton>
 
-                        <!--  Resize Handles  -->
-                        <Border
-                            Name="{x:Static local:Drawer.PART_ResizeLeft}"
-                            Grid.Row="0"
-                            Grid.RowSpan="2"
-                            Width="4"
-                            HorizontalAlignment="Left"
-                            VerticalAlignment="Stretch"
-                            Background="Transparent"
-                            Cursor="SizeWestEast" />
+                                    <!--  Close Button  -->
+                                    <Button
+                                        Name="{x:Static local:Drawer.PART_CloseButton}"
+                                        Grid.Column="3"
+                                        Padding="12,0"
+                                        IsVisible="{TemplateBinding IsDismissable}"
+                                        Command="{Binding DismissCommand, RelativeSource={RelativeSource Mode=TemplatedParent}}"
+                                        Theme="{StaticResource GhostButtonTheme}">
+                                        <fi:SymbolIcon
+                                            FontSize="{StaticResource SmallFontSize}"
+                                            Symbol="Dismiss" />
+                                    </Button>
+                                </Grid>
+                            </Border>
 
-                        <Border
-                            Name="{x:Static local:Drawer.PART_ResizeRight}"
-                            Grid.Row="0"
-                            Grid.RowSpan="2"
-                            Width="4"
-                            HorizontalAlignment="Right"
-                            VerticalAlignment="Stretch"
-                            Background="Transparent"
-                            Cursor="SizeWestEast" />
+                            <!--  Content  -->
+                            <Border
+                                Name="Content"
+                                Grid.Row="1"
+                                Background="{StaticResource OverlayBackdropBackgroundBrush}"
+                                BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="{TemplateBinding BorderThickness,
+                                                                  Converter={x:Static local:ThicknessConverters.Horizontal}}"
+                                Focusable="True">
+                                <Border.Transitions>
+                                    <Transitions>
+                                        <local:BrushTransition
+                                            Easing="CubicEaseOut"
+                                            Property="BorderBrush"
+                                            Duration="{StaticResource ControlFasterAnimationDuration}" />
+                                    </Transitions>
+                                </Border.Transitions>
+                                <ContentPresenter
+                                    Margin="{TemplateBinding Padding}"
+                                    IsVisible="{TemplateBinding IsExpanded,
+                                                                Mode=OneWay}"
+                                    Content="{TemplateBinding Content}"
+                                    ContentTemplate="{TemplateBinding ContentTemplate}" />
+                            </Border>
 
-                        <Border
-                            Name="{x:Static local:Drawer.PART_ResizeTop}"
-                            Grid.Row="0"
-                            Height="4"
-                            HorizontalAlignment="Stretch"
-                            VerticalAlignment="Top"
-                            Background="Transparent"
-                            Cursor="SizeNorthSouth" />
-                    </Grid>
+                            <!--  Resize Handles  -->
+                            <Border
+                                Name="{x:Static local:Drawer.PART_ResizeLeft}"
+                                Grid.Row="0"
+                                Grid.RowSpan="2"
+                                Width="4"
+                                HorizontalAlignment="Left"
+                                VerticalAlignment="Stretch"
+                                Background="Transparent"
+                                Cursor="SizeWestEast" />
+
+                            <Border
+                                Name="{x:Static local:Drawer.PART_ResizeRight}"
+                                Grid.Row="0"
+                                Grid.RowSpan="2"
+                                Width="4"
+                                HorizontalAlignment="Right"
+                                VerticalAlignment="Stretch"
+                                Background="Transparent"
+                                Cursor="SizeWestEast" />
+
+                            <Border
+                                Name="{x:Static local:Drawer.PART_ResizeTop}"
+                                Grid.Row="0"
+                                Height="4"
+                                HorizontalAlignment="Stretch"
+                                VerticalAlignment="Top"
+                                Background="Transparent"
+                                Cursor="SizeNorthSouth" />
+                        </Grid>
+                    </Panel>
                 </Border>
             </ControlTemplate>
         </Setter>
@@ -152,7 +184,8 @@
         </Style>
 
         <Style Selector="^:focus-within /template/ Border#Header">
-            <Setter Property="Background" Value="{StaticResource ControlAccentBackgroundBrush}" />
+            <Setter Property="Background" Value="{StaticResource ControlAccentBackdropBackgroundBrush}" />
+            <Setter Property="BorderBrush" Value="{StaticResource ControlAccentBorderBrush}" />
         </Style>
         <Style Selector="^:focus-within /template/ Border#Content">
             <Setter Property="BorderBrush" Value="{StaticResource ControlAccentBorderBrush}" />

@@ -111,15 +111,23 @@
         x:Key="OverlaySolidBackgroundBrush"
         Color="{DynamicResource SolidColor}" />
     <SolidColorBrush
+        x:Key="OverlayBackdropBackgroundBrush"
+        Opacity="0.7"
+        Color="{DynamicResource FlyoutColor}" />
+    <SolidColorBrush
         x:Key="OverlaySmokeBackgroundBrush"
         Color="{DynamicResource SmokeColor}" />
     <SolidColorBrush
         x:Key="OverlayMaskBackgroundBrush"
         Color="{DynamicResource Layover7Color}" />
 
-    <!--  Normal：边框与可互动底色取 GrayA 透明阶，叠在任意表面上都能融入；需要遮住下层内容的底色（遮罩、轨道、抽屉头）保持实色  -->
+    <!--  Normal：边框与可互动底色取 GrayA 透明阶，叠在任意表面上都能融入；需要遮住下层内容的底色（遮罩、轨道）保持实色  -->
     <SolidColorBrush
         x:Key="ControlBackgroundBrush"
+        Color="{DynamicResource Gray6Color}" />
+    <SolidColorBrush
+        x:Key="ControlBackdropBackgroundBrush"
+        Opacity="0.7"
         Color="{DynamicResource Gray6Color}" />
     <SolidColorBrush
         x:Key="ControlInteractiveBackgroundBrush"
@@ -163,6 +171,10 @@
     <!--  Accent  -->
     <SolidColorBrush
         x:Key="ControlAccentBackgroundBrush"
+        Color="{DynamicResource Accent8Color}" />
+    <SolidColorBrush
+        x:Key="ControlAccentBackdropBackgroundBrush"
+        Opacity="0.7"
         Color="{DynamicResource Accent8Color}" />
     <SolidColorBrush
         x:Key="ControlAccentInteractiveBackgroundBrush"

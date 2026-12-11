@@ -40,12 +40,17 @@
                         Name="{x:Static local:OverlayHost.PART_SmokeMask}"
                         IsHitTestVisible="False"
                         Background="{StaticResource OverlaySmokeBackgroundBrush}"
+                        BackdropEffectCache="Retained"
                         Opacity="0">
                         <Border.Transitions>
                             <Transitions>
                                 <DoubleTransition
                                     Easing="CubicEaseOut"
                                     Property="Opacity"
+                                    Duration="{StaticResource ControlFasterAnimationDuration}" />
+                                <EffectTransition
+                                    Easing="CubicEaseOut"
+                                    Property="BackdropEffect"
                                     Duration="{StaticResource ControlFasterAnimationDuration}" />
                             </Transitions>
                         </Border.Transitions>
@@ -64,6 +69,9 @@
         <Style Selector="^:present /template/ Border#PART_SmokeMask">
             <Setter Property="Opacity" Value="1" />
             <Setter Property="IsHitTestVisible" Value="True" />
+            <Setter Property="BackdropEffect">
+                <BlurEffect Radius="{StaticResource OverlaySmokeBlurRadius}" />
+            </Setter>
         </Style>
     </ControlTheme>
 </ResourceDictionary>

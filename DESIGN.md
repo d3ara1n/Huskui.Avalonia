@@ -4,7 +4,7 @@ This is a design and usage guide for agents building applications with Huskui.Av
 
 Huskui provides a Radix-inspired visual system, themes for standard Avalonia controls, and additional controls for application navigation, content, feedback, and overlays. Build from those components and their public properties. Use this guide to choose a pattern, then consult the linked example or API for that pattern's details.
 
-The guide follows the source revision shipped alongside it. The current source targets `net8.0` and `net10.0` and references Avalonia `12.1.0`. For a NuGet application, check its resolved package versions before adapting examples. Links below point to the repository's `main` branch; use the corresponding release revision when working with an older package. The resource dictionaries and public APIs at that revision define exact values and behavior.
+The guide follows the source revision shipped alongside it. The current source targets `net8.0` and `net10.0` and references Avalonia `12.2.0`. For a NuGet application, check its resolved package versions before adapting examples. Links below point to the repository's `main` branch; use the corresponding release revision when working with an older package. The resource dictionaries and public APIs at that revision define exact values and behavior.
 
 ## 1. Start with the application shell
 
