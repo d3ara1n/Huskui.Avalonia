@@ -66,6 +66,9 @@
         <Style Selector="^local|AppWindow[ActualTransparencyLevel=AcrylicBlur][IsActive=True]">
             <Setter Property="Background" Value="{StaticResource TransparentBrush}" />
         </Style>
+        <Style Selector="^local|AppWindow:macos[ActualTransparencyLevel=AcrylicBlur]">
+            <Setter Property="Background" Value="{StaticResource TransparentBrush}" />
+        </Style>
         <Style Selector="^local|AppWindow[ActualTransparencyLevel=Blur][IsActive=True]">
             <Setter Property="Background" Value="{StaticResource TransparentBrush}" />
         </Style>
